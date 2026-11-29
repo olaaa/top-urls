@@ -21,6 +21,7 @@ public final class UrlCounter {
         long skippedLines = 0;
         try (BufferedReader reader = Files.newBufferedReader(logPath)) {
             String logLine;
+//            for (String logLine = reader.readLine(); logLine != null; logLine = reader.readLine()) {
             while ((logLine = reader.readLine()) != null) {
                 totalLines++;
                 Optional<String> url = AccessLogParser.urlOf(logLine);
